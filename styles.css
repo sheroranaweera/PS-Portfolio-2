@@ -1,0 +1,906 @@
+/* ================= BASIC RESET ================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= GLOBAL ================= */
+
+body {
+  font-family: "Times New Roman", "TimesNewRoman", serif;
+  font-size: 17px;
+  color: #f9fafb;
+  background: #262321;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ============== HERO HEADER AREA (DEFAULT PAGES) ============== */
+
+.hero {
+  position: relative;
+  min-height: 230px;
+  background-image: url("assets/images/header-bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* dark gradient overlay on top of image */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.9)
+  );
+}
+
+/* top bar: title + nav */
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+}
+
+/* main hero title (used on home + lecture pages) */
+.site-title {
+  font-size: 2.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* top-right navigation in hero */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: #f9fafb;
+  text-decoration: none;
+  font-size: 1.05rem;         /* larger nav text */
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+/* intro paragraph inside hero (home page only) */
+.hero-intro {
+  margin-top: 16px;
+  padding-bottom: 18px;
+}
+
+.intro-text {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-align: center;
+  color: #f9fafb;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ============== MAIN BACKGROUND + SECTIONS ============== */
+
+.main-bg {
+  background: #262321;
+  min-height: 60vh;
+}
+
+.section {
+  padding: 28px 0;
+}
+
+/* ============== PORTFOLIO CARDS AREA ============== */
+
+.cards-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* full-section background video behind cards */
+.cards-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* CARD GRID – 3 PER ROW ON DESKTOP */
+.card-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.2rem;
+  margin-top: 10px;
+}
+
+/* individual card */
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #111827;
+  text-decoration: none;
+
+  transform: translateY(0) scale(1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    filter 0.28s ease;
+}
+
+/* card pop effect on hover */
+.card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+  filter: brightness(1.02);
+}
+
+/* card image */
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.28s ease;
+}
+
+/* slight dim on hover to push text forward */
+.card:hover img {
+  opacity: 0.96;
+}
+
+/* bottom gradient so text is always readable */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.05)
+  );
+  pointer-events: none;
+}
+
+/* label on top of gradient */
+.card-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  padding: 0.5rem 0.9rem;
+  text-align: center;
+  color: #f9fafb;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* ============== CONTENT SECTIONS (LECTURE PAGES) ============== */
+
+.content-section {
+  color: #e5e7eb;
+}
+
+.content-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.content-section h4 {
+  font-size: 1.15rem;
+  margin-top: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.content-section p {
+  margin-bottom: 0.5rem;
+  line-height: 1.9;
+}
+
+.content-section ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Lecture content image, centred under the overview */
+.lecture-image {
+  margin: 24px auto 32px;
+  text-align: center;
+}
+
+.lecture-image img {
+  max-width: 100%;
+  width: 50%;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ============== GLASS CARD (overview, etc.) ============== */
+
+.glass-card {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 36px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 55%),
+    rgba(15, 15, 15, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    transparent 45%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.12)
+  );
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.glass-card > * {
+  position: relative;
+}
+
+/* ============== KEY LEARNINGS CARDS ============== */
+
+.key-learnings {
+  margin: 10px 0 36px;
+}
+
+.key-title {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.key-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.key-card {
+  width: 340px;
+  max-width: 100%;
+  min-height: 230px;
+  border-radius: 20px;
+  padding: 24px 26px;
+  text-align: center;
+  color: #111827;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.key-card h4 {
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+}
+
+/* cool green-blue card */
+.key-card--orange {
+  background: linear-gradient(to bottom, #f1f1f4, #4aa4e0);
+  color: #020617;
+}
+
+.key-card--orange h4 {
+  color: #020617;
+}
+
+/* soft blue accent card */
+.key-card--blue {
+  background: linear-gradient(to bottom, #c4ddff, #6ea6ff);
+}
+
+.key-card--blue h4 {
+  color: #0b0237;
+}
+
+/* ============== ACTIVITY ROWS ============== */
+
+.activity-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.8rem;
+  margin-top: 1.2rem;
+}
+
+.activity-text {
+  flex: 2;
+}
+
+/* glassy frame for activity images */
+.activity-image {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 6px;
+  border-radius: 22px;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 55%),
+    rgba(12, 12, 12, 0.9);
+
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* subtle inner glow layer */
+.activity-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(96, 165, 250, 0.18), transparent 60%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* actual photo */
+.activity-image img {
+  position: relative;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* hover animation */
+.activity-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+  border-color: rgba(96, 165, 250, 0.85);
+}
+
+/* ============== REFLECTION CARD ============== */
+
+.reflection {
+  margin-top: 40px;
+}
+
+.reflection h3 {
+  margin-bottom: 0.8rem;
+}
+
+/* fancy animated reflection card */
+.reflection-card {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px 30px;
+  border-radius: 28px;
+  color: #e5e7eb;
+
+  background:
+    radial-gradient(circle at top left, rgba(148, 163, 184, 0.25), transparent 55%),
+    #020617;
+
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(#020617, #020617),
+    linear-gradient(120deg, #60a5fa, #22d3ee, #34d399, #a855f7, #f97316, #60a5fa);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  animation:
+    reflectionFadeUp 0.9s ease-out both,
+    borderPulse 8s linear infinite;
+}
+
+/* rotating glow behind the card */
+.reflection-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 180deg,
+    rgba(96, 165, 250, 0.4),
+    rgba(45, 212, 191, 0.4),
+    rgba(244, 114, 182, 0.4),
+    rgba(249, 115, 22, 0.35),
+    rgba(96, 165, 250, 0.4)
+  );
+  filter: blur(30px);
+  opacity: 0.35;
+  z-index: -1;
+  animation: spinGlow 18s linear infinite;
+}
+
+/* big faint quote mark */
+.reflection-card::after {
+  content: "“";
+  position: absolute;
+  top: -40px;
+  right: 20px;
+  font-size: 170px;
+  line-height: 1;
+  font-family: "Times New Roman", "TimesNewRoman", serif;
+  color: rgba(255, 255, 255, 0.05);
+  z-index: 0;
+}
+
+/* keep text above the effects */
+.reflection-card p {
+  position: relative;
+  z-index: 1;
+  line-height: 1.9;
+}
+
+/* first sentence slightly highlighted */
+.reflection-lead {
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+/* fade-up on load */
+@keyframes reflectionFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* slow colour movement on border */
+@keyframes borderPulse {
+  0% {
+    background-image:
+      linear-gradient(#020617, #020617),
+      linear-gradient(120deg, #60a5fa, #22d3ee, #34d399, #a855f7, #f97316, #60a5fa);
+  }
+  50% {
+    background-image:
+      linear-gradient(#020617, #020617),
+      linear-gradient(300deg, #60a5fa, #a855f7, #f97316, #34d399, #22d3ee, #60a5fa);
+  }
+  100% {
+    background-image:
+      linear-gradient(#020617, #020617),
+      linear-gradient(120deg, #60a5fa, #22d3ee, #34d399, #a855f7, #f97316, #60a5fa);
+  }
+}
+
+/* spinning glow circle behind */
+@keyframes spinGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============== CV INCLUDE / EXCLUDE BOXES ============== */
+
+.cv-link a {
+  color: #60a5fa;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cv-link a:hover {
+  color: #a5b4fc;
+}
+
+.cv-box-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+}
+
+.cv-box {
+  flex: 1 1 260px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 55%),
+    rgba(15, 15, 15, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+}
+
+.cv-box h5 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.cv-box ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.cv-box--include {
+  border-color: rgba(34, 197, 94, 0.9);
+}
+
+.cv-box--exclude {
+  border-color: rgba(239, 68, 68, 0.9);
+}
+
+/* ============== EMAIL RULES TIMELINE ============== */
+
+.email-rules {
+  position: relative;
+  margin-top: 1.4rem;
+  padding-left: 2.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.email-rules::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(148, 163, 184, 0.4),
+    rgba(55, 65, 81, 0.8)
+  );
+}
+
+.email-rule {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+}
+
+/* numbered circle */
+.rule-badge {
+  position: absolute;
+  left: -2.2rem;
+  top: 0.75rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  background: radial-gradient(circle at top, #60a5fa, #1d4ed8);
+  color: #e5e7eb;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+}
+
+/* rule content card */
+.rule-body {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(to bottom, #e5f2ff, #c7ddff);
+  color: #0f172a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+}
+
+.rule-body h4 {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.rule-body p {
+  margin-bottom: 0.35rem;
+  line-height: 1.8;
+}
+
+.rule-points {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ============== FOOTER ============== */
+
+.footer {
+  background: #171413;
+  padding: 20px 0;
+  color: #9ca3af;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-size: 1rem;
+}
+
+.footer-subtitle {
+  font-size: 0.85rem;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  margin-left: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: #f9fafb;
+}
+
+/* ============== GROUP PROJECT / GALLERY etc.
+   (unchanged from your version, kept for completeness)
+   --------------------------------------------------- */
+
+/* ... if you still need the group-page, gallery, snow, etc,
+   keep those blocks here exactly as you had them ... */
+
+/* ============== RESPONSIVE OVERRIDES ============== */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 210px;
+  }
+
+  .site-title {
+    font-size: 2.2rem;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 20px;
+  }
+
+  .key-card {
+    width: 100%;
+  }
+
+  .activity-row {
+    flex-direction: column;
+  }
+
+  .activity-image {
+    justify-content: flex-start;
+  }
+
+  .activity-image img {
+    width: 80%;
+  }
+
+  .cv-box-grid {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card img {
+    height: 220px;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .email-rules {
+    padding-left: 2.3rem;
+  }
+
+  .rule-badge {
+    left: -2rem;
+  }
+
+  .rule-body {
+    padding: 12px 14px;
+  }
+}
+
+/* =========================================================
+   ACKNOWLEDGEMENT PAGE STYLES
+   body on that page: <body class="ack-page">
+   ========================================================= */
+
+body.ack-page {
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* wood texture behind everything on ack page */
+body.ack-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("assets/images/ack_bc.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.8);
+  z-index: 0;
+}
+
+/* make hero smaller and dark glass on ack page only */
+body.ack-page .hero {
+  min-height: 110px;
+  background: rgba(0, 0, 0, 0.45);
+  background-image: none;
+}
+
+body.ack-page .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.25)
+  );
+}
+
+/* wrapper for card so it sits above wood */
+.ack-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 60px;
+}
+
+/* glass card sitting on the wood */
+.ack-panel {
+  max-width: 900px;
+  width: 100%;
+  padding: 28px 40px;
+  border-radius: 28px;
+
+  color: #f9fafb;
+  text-align: left;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 55%),
+    rgba(7, 6, 5, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* small label above heading */
+.ack-label {
+  font-size: 0.9rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(249, 250, 251, 0.8);
+  margin-bottom: 0.4rem;
+}
+
+/* main title inside the card */
+.ack-title {
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+/* gradient underline under title */
+.ack-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(to right, #fbbf24, #f97316);
+}
+
+/* acknowledgement paragraphs */
+.ack-panel p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 0.6rem;
+}
+
+/* highlighted names */
+.ack-name {
+  font-weight: 700;
+  color: #fde68a;
+}
+
+/* footer on ack page is above wood too */
+body.ack-page .footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 700px) {
+  body.ack-page .hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .ack-panel {
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+
+  .ack-title {
+    font-size: 1.6rem;
+  }
+
+  .ack-panel p {
+    font-size: 0.98rem;
+  }
+}
+
+
+body.group-page { background: radial-gradient(circle at top left, #451a0a, #1b130e 55%, #020617); } .group-main { background: radial-gradient(circle at top left, #7c2d12, #111827 60%, #020617); } body.group-page .glass-card.group-card { background: radial-gradient(circle at top left, rgba(254, 243, 199, 0.2), transparent 55%), linear-gradient(140deg, rgba(250, 204, 21, 0.2), rgba(249, 115, 22, 0.3)); border-radius: 26px; border: 1px solid rgba(248, 171, 84, 0.95); box-shadow: 0 22px 50px rgba(15, 23, 42, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.7); } .group-heading { font-size: 1.35rem; margin-bottom: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fef9c3; } .group-list { list-style: disc; padding-left: 1.6rem; line-height: 1.8; } /* financial highlight pills */ .finance-summary { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.2rem; } .finance-pill { flex: 1 1 180px; padding: 0.75rem 1rem; border-radius: 999px; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75); } .finance-pill .label { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; } .finance-pill .value { font-weight: 700; } .finance-pill:nth-child(1) { background: linear-gradient(to right, #fbbf24, #f97316); color: #1f1302; } .finance-pill:nth-child(2) { background: linear-gradient(to right, #4ade80, #22c55e); color: #022c22; } .finance-pill--profit { background: linear-gradient(to right, #fb7185, #ec4899); color: #1f0620; } .group-note { margin-top: 0.7rem; font-size: 0.98rem; color: #fefce8; } /* tables */ .table-scroll { margin-top: 0.8rem; border-radius: 16px; overflow: hidden; border: 1px solid rgba(248, 171, 84, 0.9); } .finance-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: rgba(15, 23, 42, 0.97); } .finance-table th, .finance-table td { padding: 0.55rem 0.75rem; text-align: left; } .finance-table thead { background: linear-gradient(to right, #f97316, #fb7185); color: #0b1120; } .finance-table tbody tr:nth-child(2n) { background: rgba(15, 23, 42, 0.94); } .finance-table tbody tr:nth-child(2n + 1) { background: rgba(15, 23, 42, 0.88); } .finance-total-row td { font-weight: 700; border-top: 1px solid rgba(248, 171, 84, 0.9); } body.group-page .group-reflection-card { border-color: transparent; background-image: linear-gradient(#020617, #020617), linear-gradient(135deg, #f97316, #22c55e, #fb7185); } @media (max-width: 900px) { .finance-summary { flex-direction: column; } } /* ============== GROUP IMAGE GALLERY ============== */ .group-gallery { margin-top: 2rem; } .group-gallery-intro { margin-bottom: 1rem; font-size: 1rem; color: #fefce8; } .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.4rem; } /* iOS-style rounded image cards */ .gallery-card { position: relative; padding: 4px; border-radius: 26px; background: radial-gradient(circle at top left, rgba(254, 249, 195, 0.45), transparent 55%), linear-gradient( 135deg, rgba(248, 113, 113, 0.55), rgba(249, 115, 22, 0.65), rgba(34, 197, 94, 0.6) ); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(15, 23, 42, 0.95); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease; } .gallery-card img { display: block; width: 100%; height: 100%; border-radius: 22px; object-fit: cover; transition: transform 0.28s ease, filter 0.28s ease; } .gallery-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 26px 60px rgba(0, 0, 0, 1), 0 0 0 1px rgba(248, 250, 252, 0.25); filter: brightness(1.03); } .gallery-card:hover img { transform: scale(1.06); filter: saturate(1.08); } @media (max-width: 700px) { .gallery-grid { gap: 1.1rem; } }
